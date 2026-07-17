@@ -5,7 +5,7 @@ Glyph-halftone renderer. Load an image, video, or your camera, and stamp it with
 ## Features
 
 - **Image → Mosaic**: Upload a PNG, JPG, or WebP and render a glyph mosaic on screen in real-time.
-- **Video → Live preview + Animated GIF**: Trim in/out points (playback loops inside the trim window), choose frame rate (8, 10, or 12 FPS), with a 5-second cap on duration. Frames are quantized to the fixed palette for crisp, flicker-free animation.
+- **Video → Live preview + Animated GIF or MP4**: Trim in/out points (playback loops inside the trim window), pick a format — GIF (8/10/12 FPS, 5-second cap, fixed-palette quantization) or MP4 (15/24/30 FPS, 30-second cap, full color, H.264 via WebCodecs, silent).
 - **Camera → Real-time filter**: Open your webcam and play with every style control as a live mosaic filter. Snapshot with PNG/SVG export.
 - **Export PNG**: Save the rendered mosaic as a high-quality PNG.
 - **Export SVG**: Export as a vector SVG (no resolution limit) for infinite scaling.
@@ -67,11 +67,12 @@ Import this repo into Vercel. Next.js is auto-detected. The GIF worker (`public/
    - Maps each cell's luminance to a glyph density and a palette hue/tier.
    - Stamps the colorized glyph at each grid position.
 3. Export as PNG (canvas) or SVG (vector).
-4. For video, trim and export as GIF (5s max, fixed-palette pre-quantization in a Web Worker).
+4. For video, trim and export as GIF (5s max, fixed-palette pre-quantization in a Web Worker) or MP4 (30s max, H.264 via WebCodecs + mp4-muxer, silent).
 
 ## Notes
 
 - Palette values (hex strings) are placeholders; edit `lib/engine/palette.ts` to match your brand.
 - SVG export uses the same render engine as the canvas, so the vector output matches the on-screen mosaic exactly.
 - Video GIF export runs in a Web Worker to avoid blocking the UI; progress is shown in the video panel.
+- MP4 export needs WebCodecs (Chrome/Edge, Safari 16.4+, Firefox 130+); the panel shows a clear message on unsupported browsers.
 - Camera mode never records or uploads anything — frames are rendered locally and the camera is fully released when you switch away.
